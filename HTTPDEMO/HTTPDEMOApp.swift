@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct HTTPDEMOApp: App {
+    let httpClient = HttpClient()
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(httpClient)
         }
     }
 }

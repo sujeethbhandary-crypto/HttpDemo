@@ -14,6 +14,9 @@
 		8F473EFE3032C90600518D1B /* HTTPDEMOTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473EFD3032C90600518D1B /* HTTPDEMOTests.swift */; };
 		8F473F083032C90600518D1B /* HTTPDEMOUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473F073032C90600518D1B /* HTTPDEMOUITests.swift */; };
 		8F473F0A3032C90600518D1B /* HTTPDEMOUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473F093032C90600518D1B /* HTTPDEMOUITestsLaunchTests.swift */; };
+		8F473F173032CFF900518D1B /* HttpClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473F163032CFF900518D1B /* HttpClient.swift */; };
+		8F473F193033225000518D1B /* AddEditPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473F183033225000518D1B /* AddEditPage.swift */; };
+		8F473F1B30341AAF00518D1B /* Url.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473F1A30341AAF00518D1B /* Url.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +47,9 @@
 		8F473F033032C90600518D1B /* HTTPDEMOUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HTTPDEMOUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F473F073032C90600518D1B /* HTTPDEMOUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPDEMOUITests.swift; sourceTree = "<group>"; };
 		8F473F093032C90600518D1B /* HTTPDEMOUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPDEMOUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		8F473F163032CFF900518D1B /* HttpClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HttpClient.swift; sourceTree = "<group>"; };
+		8F473F183033225000518D1B /* AddEditPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditPage.swift; sourceTree = "<group>"; };
+		8F473F1A30341AAF00518D1B /* Url.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Url.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,6 +102,9 @@
 			children = (
 				8F473EEC3032C90000518D1B /* HTTPDEMOApp.swift */,
 				8F473EEE3032C90000518D1B /* ContentView.swift */,
+				8F473F183033225000518D1B /* AddEditPage.swift */,
+				8F473F163032CFF900518D1B /* HttpClient.swift */,
+				8F473F1A30341AAF00518D1B /* Url.swift */,
 				8F473EF03032C90500518D1B /* Assets.xcassets */,
 				8F473EF23032C90500518D1B /* Preview Content */,
 			);
@@ -257,8 +266,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F473F193033225000518D1B /* AddEditPage.swift in Sources */,
 				8F473EEF3032C90000518D1B /* ContentView.swift in Sources */,
+				8F473F173032CFF900518D1B /* HttpClient.swift in Sources */,
 				8F473EED3032C90000518D1B /* HTTPDEMOApp.swift in Sources */,
+				8F473F1B30341AAF00518D1B /* Url.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
