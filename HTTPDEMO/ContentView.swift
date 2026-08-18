@@ -18,6 +18,7 @@ struct ContentView: View {
     @Environment(HttpClient.self) private  var httpClient
     @State private var products: [Product] = []
     @State var isShowingAddPage = false
+    @State private var productToEdit : Product?
     
     var body: some View {
         NavigationStack{
@@ -28,7 +29,11 @@ struct ContentView: View {
             List{
                 ForEach(products) { product in
                     Text(product.title)
-                    
+                        .onTapGesture{
+                            Task {
+                                productToEdit = product
+                            }
+                        }
                 }
                 .onDelete(perform: deleteProduct)
             }
@@ -46,7 +51,20 @@ struct ContentView: View {
                 }
             }
             .sheet(isPresented: $isShowingAddPage){
-                AddEditPage()
+                AddEditPage(productToEdit:nil){ newproduct in
+                    products.append(newproduct)
+                }
+            }
+            
+            .sheet(item : $productToEdit){ product in
+                AddEditPage(productToEdit:product) { updatedProduct in
+                    if let index = products.firstIndex(where: {
+                        $0.id == updatedProduct.id
+                    }){
+                        products[index] = updatedProduct
+                    }
+                        
+                }
             }
         }
     }
@@ -79,6 +97,8 @@ struct ContentView: View {
             print("Error :",error.localizedDescription)
         }
     }
+    
+ 
 }
 
 #Preview {

@@ -23,6 +23,11 @@ struct AddEditPage: View {
     @State private var title = ""
     @State private var priceValue = ""
     @State private var description = ""
+    var productToEdit : Product?
+    var isEditing : Bool {
+        productToEdit != nil
+    }
+    var onSave : (Product) -> Void
     var body: some View {
         NavigationStack{
             Form{
@@ -31,7 +36,7 @@ struct AddEditPage: View {
                     .keyboardType(.decimalPad)
                 TextField("Description", text: $description)
             }
-            .navigationTitle("New Product")
+            .navigationTitle(isEditing ? "Edit Product" : "New Product")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -39,11 +44,21 @@ struct AddEditPage: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         Task{
-                            await createProducts()
-                           
+                            if isEditing{
+                                await updateProduct()
+                            }else{
+                                await createProducts()
+                            }
                         }
                         
                     }
+                }
+            }
+            .onAppear{
+                if let productValues = productToEdit{
+                    title = productValues.title
+                    priceValue = String(productValues.price)
+                    description = productValues.description
                 }
             }
         }
@@ -58,19 +73,43 @@ struct AddEditPage: View {
             let url = URL(string:baseUrl)!
             let newProduct = AddEditProduct(title: title, price :price, description: description)
             let body = try JSONEncoder().encode(newProduct)
-            let resource = Resource(url: url, method: .put(data: body), responseType: CreateProductResponse.self)
+            let resource = Resource(url: url, method: .post(data: body), responseType: CreateProductResponse.self)
             let created = try await httpClient.fetch(resource)
             print("Created : \(created)")
+            let fullProduct = Product(id: created.id, title: title, price: price, description: description)
+            onSave(fullProduct)
             dismiss()
         } catch  {
             print(error.localizedDescription)
         }
     }
     
+    private func updateProduct() async {
+        guard let productValues = productToEdit else {return}
+        guard let priceInDouble = Double(priceValue) else {
+            print("Enter a valid number")
+            return
+        }
+        do {
+            let url = URL(string:"\(baseUrl)/\(productValues.id)")!
+            let updatedData = AddEditProduct(title: title, price: priceInDouble , description: description )
+            let body = try JSONEncoder().encode(updatedData)
+            let resource = Resource(url: url, method: .put(data: body), responseType: CreateProductResponse.self)
+            let updatedRsult = try await httpClient.fetch(resource)
+            let fullProduct = Product(id: productValues.id, title: title, price: priceInDouble, description: description)
+            onSave(fullProduct)
+            dismiss()
+        } catch {
+            print(error.localizedDescription)
+        }
+        
+        
+    }
+    
 }
 
 
 #Preview {
-    AddEditPage()
+    AddEditPage(productToEdit: nil) { _ in }
         .environment(HttpClient())
 }
