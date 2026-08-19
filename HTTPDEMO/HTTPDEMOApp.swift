@@ -12,7 +12,7 @@ struct HTTPDEMOApp: App {
     let httpClient = HttpClient()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(httpClient: httpClient)
                 .environment(httpClient)
         }
     }
