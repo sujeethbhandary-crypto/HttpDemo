@@ -71,7 +71,7 @@ final class HttpClient {
     private let session : URLSession
     private let defaultHeader : [String:String]
     
-    init(session: URLSession = .shared, defaultHeader: [String : String] = ["Content-Type":"applicaton/json"]) {
+    init(session: URLSession = .shared, defaultHeader: [String : String] = ["Content-Type":"application/json"]) {
         self.session = session
         self.defaultHeader = defaultHeader
     }

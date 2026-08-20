@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8F06DF3D3034763300532ED4 /* ProductDto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F06DF3C3034763300532ED4 /* ProductDto.swift */; };
+		8F06DF3F30357B4300532ED4 /* ProductListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F06DF3E30357B4300532ED4 /* ProductListViewModel.swift */; };
+		8F06DF4130358B9800532ED4 /* AddEditViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F06DF4030358B9800532ED4 /* AddEditViewModel.swift */; };
 		8F473EED3032C90000518D1B /* HTTPDEMOApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473EEC3032C90000518D1B /* HTTPDEMOApp.swift */; };
 		8F473EEF3032C90000518D1B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F473EEE3032C90000518D1B /* ContentView.swift */; };
 		8F473EF13032C90500518D1B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F473EF03032C90500518D1B /* Assets.xcassets */; };
@@ -37,6 +40,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		8F06DF3C3034763300532ED4 /* ProductDto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDto.swift; sourceTree = "<group>"; };
+		8F06DF3E30357B4300532ED4 /* ProductListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListViewModel.swift; sourceTree = "<group>"; };
+		8F06DF4030358B9800532ED4 /* AddEditViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditViewModel.swift; sourceTree = "<group>"; };
 		8F473EE93032C90000518D1B /* HTTPDEMO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HTTPDEMO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F473EEC3032C90000518D1B /* HTTPDEMOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPDEMOApp.swift; sourceTree = "<group>"; };
 		8F473EEE3032C90000518D1B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -102,9 +108,12 @@
 			children = (
 				8F473EEC3032C90000518D1B /* HTTPDEMOApp.swift */,
 				8F473EEE3032C90000518D1B /* ContentView.swift */,
+				8F06DF3E30357B4300532ED4 /* ProductListViewModel.swift */,
 				8F473F183033225000518D1B /* AddEditPage.swift */,
+				8F06DF4030358B9800532ED4 /* AddEditViewModel.swift */,
 				8F473F163032CFF900518D1B /* HttpClient.swift */,
 				8F473F1A30341AAF00518D1B /* Url.swift */,
+				8F06DF3C3034763300532ED4 /* ProductDto.swift */,
 				8F473EF03032C90500518D1B /* Assets.xcassets */,
 				8F473EF23032C90500518D1B /* Preview Content */,
 			);
@@ -267,7 +276,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				8F473F193033225000518D1B /* AddEditPage.swift in Sources */,
+				8F06DF3D3034763300532ED4 /* ProductDto.swift in Sources */,
 				8F473EEF3032C90000518D1B /* ContentView.swift in Sources */,
+				8F06DF3F30357B4300532ED4 /* ProductListViewModel.swift in Sources */,
+				8F06DF4130358B9800532ED4 /* AddEditViewModel.swift in Sources */,
 				8F473F173032CFF900518D1B /* HttpClient.swift in Sources */,
 				8F473EED3032C90000518D1B /* HTTPDEMOApp.swift in Sources */,
 				8F473F1B30341AAF00518D1B /* Url.swift in Sources */,
